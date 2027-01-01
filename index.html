@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKart - Online Shopping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e3e6e6;
+            color: #0f1111;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            height: 60px;
+            background-color: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            padding: 0 10px;
+        }
+
+        .border {
+            border: 1px solid transparent;
+            padding: 6px 8px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .border:hover {
+            border: 1px solid white;
+        }
+
+        /* Logo */
+        .nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: #ff9900;
+            font-size: 16px;
+        }
+
+        /* Location */
+        .nav-address .add-first {
+            color: #cccccc;
+            font-size: 12px;
+            margin-left: 14px;
+        }
+
+        .nav-address .add-second {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Search Bar */
+        .nav-search {
+            display: flex;
+            justify-content: space-evenly;
+            width: 50%;
+            height: 40px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .nav-search:focus-within {
+            border: 2px solid #ff9900;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            width: 60px;
+            text-align: center;
+            border: none;
+            outline: none;
+            color: #555;
+            font-size: 12px;
+        }
+
+        .search-input {
+            width: 100%;
+            font-size: 15px;
+            border: none;
+            outline: none;
+            padding-left: 10px;
+        }
+
+        .search-icon {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            background-color: #febd69;
+            color: #0f1111;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-icon:hover {
+            background-color: #f3a847;
+        }
+
+        /* Account & Cart */
+        .nav-small {
+            font-size: 12px;
+        }
+
+        .nav-bold {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .nav-cart {
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Secondary Panel */
+        .panel {
+            height: 40px;
+            background-color: #232f3e;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .panel-ops a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .panel-ops a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: linear-gradient(to bottom, rgba(19,25,33,0.1), #e3e6e6), 
+                              url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 360px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 25px;
+        }
+
+        .hero-msg {
+            background-color: white;
+            color: black;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            width: 96%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hero-msg a {
+            color: #007185;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .hero-msg a:hover {
+            color: #c7511f;
+            text-decoration: underline;
+        }
+
+        .shop-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            padding: 15px 10px 30px 10px;
+            gap: 20px;
+        }
+
+        .box {
+            background-color: white;
+            width: 23%;
+            min-width: 260px;
+            padding: 20px 15px 15px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .box h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .box-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 15px;
+            border-radius: 2px;
+        }
+
+        .box p {
+            color: #007185;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .box p:hover {
+            color: #c7511f;
+            text-decoration: underline;
+        }
+
+       
+        footer {
+            margin-top: 15px;
+        }
+
+        .foot-panel1 {
+            background-color: #37475a;
+            color: white;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .foot-panel1:hover {
+            background-color: #485769;
+        }
+
+        .foot-panel2 {
+            background-color: #222f3d;
+            color: white;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .foot-panel2 ul {
+            list-style: none;
+        }
+
+        .foot-panel2 ul p {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .foot-panel2 ul a {
+            display: block;
+            font-size: 13px;
+            margin-top: 8px;
+            color: #dddddd;
+            text-decoration: none;
+        }
+
+        .foot-panel2 ul a:hover {
+            text-decoration: underline;
+        }
+
+        .foot-panel3 {
+            background-color: #131a22;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 12px;
+        }
+
+        .pages a {
+            color: #dddddd;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .copyright {
+            margin-top: 8px;
+            color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo border">
+                ShopKart<span>.in</span>
+            </div>
+
+            <div class="nav-address border">
+                <p class="add-first">Deliver to</p>
+                <p class="add-second">India</p>
+            </div>
+
+            <div class="nav-search">
+                <select class="search-select">
+                    <option>All</option>
+                    <option>Electronics</option>
+                    <option>Fashion</option>
+                    <option>Home</option>
+                </select>
+                <input type="text" placeholder="Search ShopKart.in" class="search-input">
+                <button class="search-icon">&#128269;</button>
+            </div>
+
+            <div class="border">
+                <p class="nav-small">Hello, sign in</p>
+                <p class="nav-bold">Account & Lists</p>
+            </div>
+
+            <div class="border">
+                <p class="nav-small">Returns</p>
+                <p class="nav-bold">& Orders</p>
+            </div>
+
+            <div class="nav-cart border">
+                <span>&#128722;</span> Cart
+            </div>
+        </div>
+
+        <!-- Secondary Panel -->
+        <div class="panel">
+            <div class="border" style="font-weight: bold;">&#9776; All</div>
+            <div class="panel-ops">
+                <a href="#">Today's Deals</a>
+                <a href="#">Mobiles</a>
+                <a href="#">Customer Service</a>
+                <a href="#">Electronics</a>
+                <a href="#">Fashion</a>
+                <a href="#">Home & Kitchen</a>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="hero-section">
+        <div class="hero-msg">
+            <p>Welcome to ShopKart.in. Shop for millions of products with fast local delivery. <a href="#">Click here to explore deals</a></p>
+        </div>
+    </div>
+
+
+    <main class="shop-section">
+        <div class="box">
+            <h2>Smartphones & Gadgets</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>See more</p>
+        </div>
+
+        <div class="box">
+            <h2>Laptops & Accessories</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>Shop now</p>
+        </div>
+
+        <div class="box">
+            <h2>Men's Fashion</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>Explore styles</p>
+        </div>
+
+        <div class="box">
+            <h2>Home & Furniture</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>See all offers</p>
+        </div>
+
+        <div class="box">
+            <h2>Headphones & Audio</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>Shop audio</p>
+        </div>
+
+        <div class="box">
+            <h2>Watches & Wearables</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>View collection</p>
+        </div>
+
+        <div class="box">
+            <h2>Footwear Deals</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>See more</p>
+        </div>
+
+        <div class="box">
+            <h2>Beauty & Personal Care</h2>
+            <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80');"></div>
+            <p>Shop beauty</p>
+        </div>
+    </main>
+
+    
+    <footer>
+        <div class="foot-panel1" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            Back to top
+        </div>
+
+        <div class="foot-panel2">
+            <ul>
+                <p>Get to Know Us</p>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press Releases</a>
+                <a href="#">ShopKart Science</a>
+            </ul>
+            <ul>
+                <p>Connect with Us</p>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </ul>
+            <ul>
+                <p>Make Money with Us</p>
+                <a href="#">Sell on ShopKart</a>
+                <a href="#">Protect and Build Your Brand</a>
+                <a href="#">Become an Affiliate</a>
+                <a href="#">Advertise Your Products</a>
+            </ul>
+            <ul>
+                <p>Let Us Help You</p>
+                <a href="#">Your Account</a>
+                <a href="#">Returns Centre</a>
+                <a href="#">100% Purchase Protection</a>
+                <a href="#">Help</a>
+            </ul>
+        </div>
+
+        <div class="foot-panel3">
+            <div class="pages">
+                <a href="#">Conditions of Use & Sale</a>
+                <a href="#">Privacy Notice</a>
+                <a href="#">Interest-Based Ads</a>
+            </div>
+            <div class="copyright">
+                © 2027 ShopKart.in — All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
