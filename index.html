@@ -2,15 +2,148 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Web Dev Programs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat | Web Development Project</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 22px;
+            color: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #58a6ff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(88, 166, 255, 0.15);
+            color: #58a6ff;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: #f0f6fc;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #8b949e;
+            line-height: 1.4;
+        }
+
+        .repo-link {
+            margin-top: 36px;
+            text-align: center;
+        }
+
+        .repo-link a {
+            display: inline-block;
+            text-decoration: none;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .repo-link a:hover {
+            background: #21262d;
+            border-color: #8b949e;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #6e7681;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <h1>HTML and CSS</h1>
-    <ul>
-        <li><a href="E_commerce.html">E-Commerce Website (ShopKart)</a></li>
-        <li><a href="flexbox.html">Flexbox Practice</a></li>
-        <li><a href="HTMLPA1.html">HTML PA 1</a></li>
-        <li><a href="HTMLPA2.html">HTML PA 2</a></li>
-    </ul>
+    <div class="container">
+        <header>
+            <h1>Web Development Project</h1>
+            <p>College Web Designing (HTML & CSS) Lab Practicals and Projects</p>
+        </header>
+
+        <div class="grid">
+            <a href="E_commerce.html" class="card">
+                <span class="tag">Project</span>
+                <h2>E-Commerce Website</h2>
+                <p>ShopKart homepage layout with navigation bar, hero banner, product grid, and footer.</p>
+            </a>
+        </div>
+
+        <div class="repo-link">
+            <a href="https://github.com/shashwat1907git/WEB-DEV-programs" target="_blank" rel="noopener noreferrer">
+                View Source Code on GitHub →
+            </a>
+        </div>
+
+        <footer>
+            <p>Made by Shashwat • Hosted on GitHub Pages</p>
+        </footer>
+    </div>
 </body>
 </html>
